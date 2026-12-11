@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <p class="eyebrow">HOUSE PRICE ANALYSIS AND PREDICTION</p>
+    <h1>Explore Ames housing sales and estimate a home's historical value.</h1>
+    <p>Learn how property features relate to recorded sale prices in Ames, Iowa, from 2006 to 2010.</p>
+    <a class="btn" href="/predict">Try a sample prediction</a>
+    <a class="btn secondary" href="/dashboard">Explore dashboard</a>
+</div>
+<div class="cards">
+    <div class="card"><h2>{{ "{:,}".format(stats.total) }}</h2><p>Ames Housing records</p></div>
+    <div class="card"><h2>USD</h2><p>Historical sale price target</p></div>
+    <div class="card"><h2>{{ "%.2f%%"|format(stats.r2 * 100) }}</h2><p>Held-out test R2</p></div>
+</div>
+<div class="card">
+    <h2>About this project</h2>
+    <p>This machine-learning project explores data cleaning, visualization, regression, and prediction. The dataset covers Ames, Iowa sales from 2006-2010; estimates are educational examples, not current appraisals or values for other locations.</p>
+</div>
+{% endblock %}

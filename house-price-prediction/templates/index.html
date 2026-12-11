@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Price Analysis and Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">⌂ <span>House Price</span><b>Analysis and Prediction</b></div>
+
+    <div class="menu-label">MAIN MENU</div>
+    <a href="#home" class="nav-link active">⌂ &nbsp; Home</a>
+    <a href="#dashboard" class="nav-link">▦ &nbsp; Dashboard</a>
+    <a href="#predict" class="nav-link">✧ &nbsp; Predict Price</a>
+    <a href="#analytics" class="nav-link">▥ &nbsp; Analytics</a>
+    <a href="#properties" class="nav-link">⌂ &nbsp; Properties</a>
+    <a href="#history" class="nav-link">◷ &nbsp; History</a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        Machine Learning Active
+        <small>Random Forest Model</small>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h3>House Price Analysis and Prediction</h3>
+        <p>Smart property valuation and analytics</p>
+    </div>
+    <div class="profile">HP <span>Ames Housing Project</span></div>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="section hero">
+    <div class="hero-content">
+        <div class="eyebrow">✦ INTELLIGENT PROPERTY VALUATION</div>
+        <h1>Discover the<br>True Value of<br><span>Your Home.</span></h1>
+        <p>
+            Make smarter real estate decisions with machine learning.
+            Analyze properties, explore housing trends and predict
+            estimated house prices instantly.
+        </p>
+        <a href="#predict" class="primary-btn">Start Price Prediction →</a>
+        <a href="#dashboard" class="secondary-btn">Explore Dashboard</a>
+    </div>
+    <div class="hero-visual">
+        <div class="house-art">🏡</div>
+        <div class="floating-card">
+            <small>MODEL R² SCORE</small>
+            <h2>91.06%</h2>
+            <span>Random Forest</span>
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">OVERVIEW</div>
+            <h2>Dashboard Overview</h2>
+            <p>Insights from the Ames Housing dataset.</p>
+        </div>
+        <span class="live-label">● DATA LOADED</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏘️</div>
+            <p>Total Properties</p>
+            <h2>{{ "{:,}".format(stats.total) }}</h2>
+            <small>Dataset records</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <p>Average House Price</p>
+            <h2>${{ "{:,.0f}".format(stats.average) }}</h2>
+            <small>Dataset average</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <p>Median House Price</p>
+            <h2>${{ "{:,.0f}".format(stats.median) }}</h2>
+            <small>Dataset median</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <p>Model R² Score</p>
+            <h2>{{ stats.r2 }}</h2>
+            <small>Random Forest test result</small>
+        </div>
+    </div>
+
+    <div class="two-grid">
+        <div class="panel">
+            <h3>Dataset Summary</h3>
+            <div class="summary-row"><span>Dataset</span><b>Ames Housing</b></div>
+            <div class="summary-row"><span>Total Records</span><b>{{ stats.total }}</b></div>
+            <div class="summary-row"><span>Lowest Sale Price</span><b>${{ "{:,.0f}".format(stats.lowest) }}</b></div>
+            <div class="summary-row"><span>Highest Sale Price</span><b>${{ "{:,.0f}".format(stats.highest) }}</b></div>
+            <div class="summary-row"><span>Best Algorithm</span><b>Random Forest</b></div>
+        </div>
+        <div class="panel model-panel">
+            <div class="eyebrow">BEST PERFORMING MODEL</div>
+            <h2>Random Forest</h2>
+            <div class="big-score">91.06%</div>
+            <p>R² score on the held-out test dataset.</p>
+            <div class="summary-row"><span>MAE</span><b>$15,775.50</b></div>
+            <div class="summary-row"><span>RMSE</span><b>$26,770.59</b></div>
+        </div>
+    </div>
+</section>
+
+<!-- PREDICTION -->
+
+<section id="predict" class="section">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">AI PROPERTY VALUATION</div>
+            <h2>Predict Your House Price</h2>
+            <p>Enter the property details to receive a model-generated estimate.</p>
+        </div>
+        <span class="live-label">✦ AI POWERED</span>
+    </div>
+
+    <div class="prediction-layout">
+        <div class="panel prediction-form">
+            <h3>Property Information</h3>
+            <p class="muted">Complete the details below.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Living Area (sq. ft.)</label>
+                    <input id="area" type="number" min="300" max="6000" value="1500">
+                </div>
+                <div class="field">
+                    <label>Overall Quality</label>
+                    <select id="quality">
+                        {% for q in range(1, 11) %}
+                        <option value="{{ q }}" {% if q == 6 %}selected{% endif %}>{{ q }} / 10</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Year Built</label>
+                    <input id="year" type="number" min="1872" max="2023" value="2000">
+                </div>
+                <div class="field">
+                    <label>Basement Area (sq. ft.)</label>
+                    <input id="basement" type="number" min="0" max="3000" value="800">
+                </div>
+                <div class="field">
+                    <label>Garage Capacity</label>
+                    <select id="garage">
+                        {% for n in range(6) %}
+                        <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }} Cars</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Bedrooms</label>
+                    <select id="bedrooms">
+                        {% for n in range(9) %}
+                        <option value="{{ n }}" {% if n == 3 %}selected{% endif %}>{{ n }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Full Bathrooms</label>
+                    <select id="bathrooms">
+                        {% for n in range(6) %}
+                        <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Neighborhood</label>
+                    <select id="neighborhood">
+                        {% for n in neighborhoods %}
+                        <option value="{{ n }}">{{ n }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button class="primary-btn predict-button" onclick="predictPrice()">
+                ✧ Predict House Price
+            </button>
+            <p class="muted disclaimer">Predictions are estimates, not formal property appraisals.</p>
+        </div>
+
+        <div class="panel result-panel">
+            <div class="result-icon">🏡</div>
+            <div class="eyebrow">YOUR PROPERTY ESTIMATE</div>
+            <div id="result-price" class="result-price">$ --</div>
+            <p id="result-message">Your estimated property value will appear here.</p>
+            <div class="result-line"></div>
+            <div class="summary-row"><span>Algorithm</span><b>Random Forest</b></div>
+            <div class="summary-row"><span>Dataset</span><b>Ames Housing</b></div>
+            <div class="summary-row"><span>Model R²</span><b>91.06%</b></div>
+            <div id="error-message" class="error-message"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ANALYTICS -->
+
+<section id="analytics" class="section">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">DATA INSIGHTS</div>
+            <h2>Housing Analytics</h2>
+            <p>Explore price distributions and property relationships.</p>
+        </div>
+    </div>
+
+    <div class="two-grid">
+        <div class="panel chart-panel">
+            <h3>House Price Distribution</h3>
+            <p class="muted">Number of properties in each price range.</p>
+            <canvas id="priceChart"></canvas>
+        </div>
+        <div class="panel chart-panel">
+            <h3>Quality vs Average Price</h3>
+            <p class="muted">Average selling price by overall quality.</p>
+            <canvas id="qualityChart"></canvas>
+        </div>
+        <div class="panel chart-panel wide">
+            <h3>Living Area vs Sale Price</h3>
+            <p class="muted">Relationship between living area and actual sale price.</p>
+            <canvas id="areaChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- PROPERTY EXPLORER -->
+
+<section id="properties" class="section">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">PROPERTY EXPLORER</div>
+            <h2>Explore Sample Properties</h2>
+            <p>Browse sample records from the housing dataset.</p>
+        </div>
+    </div>
+
+    <div class="panel table-panel">
+        <input type="text" id="propertySearch" class="search-input"
+               placeholder="Search neighborhood..." oninput="filterProperties()">
+
+        <div class="table-scroll">
+            <table id="propertyTable">
+                <thead>
+                    <tr>
+                        <th>Neighborhood</th>
+                        <th>Living Area</th>
+                        <th>Bedrooms</th>
+                        <th>Quality</th>
+                        <th>Year Built</th>
+                        <th>Actual Sale Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in properties %}
+                    <tr>
+                        <td>{{ p.Neighborhood }}</td>
+                        <td>{{ "{:,.0f}".format(p["Gr Liv Area"]) }} sq.ft.</td>
+                        <td>{{ p["Bedroom AbvGr"] }}</td>
+                        <td>{{ p["Overall Qual"] }}/10</td>
+                        <td>{{ p["Year Built"] }}</td>
+                        <td class="price-cell">${{ "{:,.0f}".format(p.SalePrice) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="muted">These are sample historical dataset records, not current property listings.</p>
+    </div>
+</section>
+
+<!-- HISTORY -->
+
+<section id="history" class="section">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">SAVED PREDICTIONS</div>
+            <h2>Prediction History</h2>
+            <p>Review your previously generated estimates.</p>
+        </div>
+        <button class="secondary-btn" onclick="loadHistory()">↻ Refresh</button>
+    </div>
+
+    <div class="panel table-panel">
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Neighborhood</th>
+                        <th>Area</th>
+                        <th>Quality</th>
+                        <th>Predicted Price</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ h.date }}</td>
+                        <td>{{ h.neighborhood }}</td>
+                        <td>{{ h.area }} sq.ft.</td>
+                        <td>{{ h.quality }}/10</td>
+                        <td class="price-cell">${{ "{:,.2f}".format(h.prediction) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No predictions yet. Make your first prediction!</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="brand">⌂ House Price Analysis and Prediction</div>
+    <p>AI-Powered House Price Prediction and Real Estate Analytics</p>
+    <small>Academic project | Ames Housing Dataset | Random Forest Regression</small>
+</footer>
+
+</main>
+
+<script>
+const analytics = {{ analytics | tojson }};
+
+const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: { display: false }
+    }
+};
+
+new Chart(document.getElementById("priceChart"), {
+    type: "bar",
+    data: {
+        labels: analytics.price_labels,
+        datasets: [{
+            label: "Properties",
+            data: analytics.price_counts,
+            backgroundColor: "#20b99a",
+            borderRadius: 6
+        }]
+    },
+    options: commonOptions
+});
+
+new Chart(document.getElementById("qualityChart"), {
+    type: "line",
+    data: {
+        labels: analytics.quality_labels,
+        datasets: [{
+            label: "Average Sale Price ($)",
+            data: analytics.quality_prices,
+            borderColor: "#20b99a",
+            backgroundColor: "#20b99a22",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        ...commonOptions,
+        plugins: { legend: { display: true } }
+    }
+});
+
+new Chart(document.getElementById("areaChart"), {
+    type: "scatter",
+    data: {
+        datasets: [{
+            label: "Actual Properties",
+            data: analytics.area.map((x, i) => ({
+                x: x,
+                y: analytics.area_prices[i]
+            })),
+            backgroundColor: "#20b99a"
+        }]
+    },
+    options: {
+        ...commonOptions,
+        plugins: { legend: { display: true } },
+        scales: {
+            x: { title: { display: true, text: "Living Area (sq. ft.)" } },
+            y: { title: { display: true, text: "Sale Price ($)" } }
+        }
+    }
+});
+
+async function predictPrice() {
+    const button = document.querySelector(".predict-button");
+    const result = document.getElementById("result-price");
+    const message = document.getElementById("result-message");
+    const error = document.getElementById("error-message");
+
+    const data = {
+        area: document.getElementById("area").value,
+        quality: document.getElementById("quality").value,
+        year: document.getElementById("year").value,
+        basement: document.getElementById("basement").value,
+        garage: document.getElementById("garage").value,
+        bedrooms: document.getElementById("bedrooms").value,
+        bathrooms: document.getElementById("bathrooms").value,
+        neighborhood: document.getElementById("neighborhood").value
+    };
+
+    button.disabled = true;
+    button.textContent = "Calculating...";
+    error.textContent = "";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        const output = await response.json();
+
+        if (!response.ok || !output.success) {
+            throw new Error(output.error || "Prediction failed.");
+        }
+
+        result.textContent = "$" + output.prediction.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        message.textContent = "Your estimated property value is ready!";
+        await loadHistory();
+
+    } catch (e) {
+        error.textContent = e.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "✧ Predict House Price";
+    }
+}
+
+async function loadHistory() {
+    const response = await fetch("/history");
+    const records = await response.json();
+    const body = document.getElementById("history-body");
+
+    if (!records.length) {
+        body.innerHTML = '<tr><td colspan="5">No predictions yet.</td></tr>';
+        return;
+    }
+
+    body.innerHTML = records.map(h => `
+        <tr>
+            <td>${h.date}</td>
+            <td>${h.neighborhood}</td>
+            <td>${Number(h.area).toLocaleString()} sq.ft.</td>
+            <td>${h.quality}/10</td>
+            <td class="price-cell">$${Number(h.prediction).toLocaleString("en-US", {minimumFractionDigits:2})}</td>
+        </tr>
+    `).join("");
+}
+
+function filterProperties() {
+    const value = document.getElementById("propertySearch").value.toLowerCase();
+
+    document.querySelectorAll("#propertyTable tbody tr").forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(value) ? "" : "none";
+    });
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
+</script>
+
+</body>
+</html>

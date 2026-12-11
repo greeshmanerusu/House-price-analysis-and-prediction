@@ -1,0 +1,55 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>House Price Prediction</h1>
+<p>Enter the property details to estimate its market value.</p>
+<div class="card">
+    <h2>Property Information</h2>
+    <div class="form-grid">
+        <label>Living Area (sq.ft.)<input id="area" type="number" value="1500" min="300" max="6000"></label>
+        <label>Overall Quality
+            <select id="quality">{% for i in range(1,11) %}<option value="{{ i }}" {% if i==6 %}selected{% endif %}>{{ i }} / 10</option>{% endfor %}</select>
+        </label>
+        <label>Year Built<input id="year" type="number" value="2000" min="1872" max="2010"></label>
+        <label>Basement Area<input id="basement" type="number" value="800" min="0" max="3000"></label>
+        <label>Garage Capacity
+            <select id="garage">{% for i in range(6) %}<option value="{{ i }}">{{ i }} Cars</option>{% endfor %}</select>
+        </label>
+        <label>Bedrooms
+            <select id="bedrooms">{% for i in range(9) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+        </label>
+        <label>Bathrooms
+            <select id="bathrooms">{% for i in range(6) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+        </label>
+        <label>Neighborhood
+            <select id="neighborhood">{% for n in neighborhoods %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select>
+        </label>
+    </div>
+    <button class="btn" onclick="predict()">✧ Predict House Price</button>
+    <div class="result" id="result"></div>
+    <p id="error" class="error"></p>
+    <p class="muted">Historical Ames sale-price estimate in USD, not a current market appraisal.</p>
+</div>
+<script>
+async function predict(){
+    const ids=["area","quality","year","basement","garage","bedrooms","bathrooms","neighborhood"];
+    const data={};
+    ids.forEach(id=>data[id]=document.getElementById(id).value);
+    document.getElementById("result").textContent="Calculating...";
+    document.getElementById("error").textContent="";
+    try{
+        const response=await fetch("/predict",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(data)
+        });
+        const output=await response.json();
+        if(!response.ok) throw new Error(output.error);
+        document.getElementById("result").textContent=
+            "Estimated House Price: $"+Number(output.prediction).toLocaleString("en-US",{minimumFractionDigits:2});
+    }catch(e){
+        document.getElementById("result").textContent="";
+        document.getElementById("error").textContent=e.message;
+    }
+}
+</script>
+{% endblock %}

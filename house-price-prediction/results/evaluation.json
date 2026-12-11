@@ -1,0 +1,34 @@
+{
+  "dataset": "Ames Housing, Ames Iowa historical sales (2006-2010)",
+  "rows_after_cleaning": 2930,
+  "train_rows": 2344,
+  "test_rows": 586,
+  "split": "80/20 train/test split; random_state=42",
+  "target": "SalePrice (USD)",
+  "features": [
+    "Gr Liv Area",
+    "Overall Qual",
+    "Year Built",
+    "Total Bsmt SF",
+    "Garage Cars",
+    "Bedroom AbvGr",
+    "Full Bath",
+    "Neighborhood"
+  ],
+  "selected_model": "Random Forest",
+  "selection_metric": "highest held-out test R2 (coursework comparison)",
+  "metrics": {
+    "Linear Regression": {
+      "MAE_USD": 21900.01,
+      "RMSE_USD": 35961.93,
+      "R2": 0.8387,
+      "Train_R2": 0.8221
+    },
+    "Random Forest": {
+      "MAE_USD": 18030.02,
+      "RMSE_USD": 29829.12,
+      "R2": 0.889,
+      "Train_R2": 0.9812
+    }
+  }
+}

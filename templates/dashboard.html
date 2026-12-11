@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>House Price Analysis and Prediction</h1>
+<p>Dashboard overview using historical Ames Housing sales from Iowa (2006-2010). Prices and estimates are in US dollars.</p>
+<div class="cards">
+    <div class="card"><h2>{{ "{:,}".format(stats.total) }}</h2><p>Total Properties</p></div>
+    <div class="card"><h2>${{ "{:,.0f}".format(stats.average) }}</h2><p>Average Sale Price</p></div>
+    <div class="card"><h2>${{ "{:,.0f}".format(stats.median) }}</h2><p>Median Sale Price</p></div>
+    <div class="card"><h2>{{ "%.2f%%"|format(stats.r2 * 100) }}</h2><p>Held-out test R2 score</p></div>
+</div>
+<div class="two-grid">
+    <div class="card">
+        <h2>Dataset Summary</h2>
+        <p>Dataset: Ames Housing</p><p>Records: {{ "{:,}".format(stats.total) }}</p>
+        <p>Lowest price: ${{ "{:,.0f}".format(stats.lowest) }}</p>
+        <p>Highest price: ${{ "{:,.0f}".format(stats.highest) }}</p>
+    </div>
+    <div class="card dark">
+        <h2>Held-out Model Comparison</h2>
+        <h1>{{ stats.model_name }}</h1>
+        <p>R2 score: {{ "%.4f"|format(stats.r2) }}</p>
+        <p>MAE: ${{ "{:,.2f}".format(stats.mae) }}</p>
+        <p>RMSE: ${{ "{:,.2f}".format(stats.rmse) }}</p>
+    </div>
+</div>
+<div class="card">
+    <h2>How to read this estimate</h2>
+    <p>Scores come from a reproducible 80/20 holdout comparison. The data records historical Ames sales, so predictions are learning examples, not current appraisals or estimates for other locations.</p>
+    <a class="btn" href="/analytics">Explore analytics and charts</a>
+    <a class="btn secondary" href="/charts/actual_vs_predicted.png">Open actual vs predicted chart</a>
+</div>
+{% endblock %}

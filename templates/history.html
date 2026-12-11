@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Prediction History</h1>
+<p>View previously generated house price estimates.</p>
+<div class="card">
+    <div class="table-scroll">
+    <table>
+        <thead><tr><th>Date</th><th>Neighborhood</th><th>Living Area</th><th>Quality</th><th>Predicted Price</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.date }}</td>
+            <td>{{ r.neighborhood }}</td>
+            <td>{{ r.area }} sq.ft.</td>
+            <td>{{ r.quality }}/10</td>
+            <td class="price">${{ "{:,.2f}".format(r.prediction) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No predictions yet. Make your first prediction!</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

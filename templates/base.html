@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Price Analysis and Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+    <h2>⌂ House Price<br><span>Analysis and Prediction</span></h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a class="{{ 'active' if page=='home' else '' }}" href="/">⌂ Home</a>
+    <a class="{{ 'active' if page=='dashboard' else '' }}" href="/dashboard">▦ Dashboard</a>
+    <a class="{{ 'active' if page=='predict' else '' }}" href="/predict">✧ Predict Price</a>
+    <a class="{{ 'active' if page=='analytics' else '' }}" href="/analytics">▥ Analytics</a>
+    <a class="{{ 'active' if page=='properties' else '' }}" href="/properties">⌂ Properties</a>
+    <a class="{{ 'active' if page=='history' else '' }}" href="/history">◷ History</a>
+    <div class="sidebar-bottom">● Machine Learning Active<br><small>Random Forest Model</small></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <h3>House Price Analysis and Prediction</h3>
+    <span>🏡 Ames Housing Project</span>
+</header>
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+</main>
+</body>
+</html>
